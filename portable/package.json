@@ -1,0 +1,47 @@
+{
+  "name": "recoprinting-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "description": "RecoPrinting portable desktop app",
+  "author": "RecoPrinting",
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "electron .",
+    "build:portable": "vite build && electron-builder --win portable"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.2.0",
+    "electron": "^35.7.5",
+    "electron-builder": "^26.18.0",
+    "vite": "^7.3.8"
+  },
+  "build": {
+    "appId": "com.shime97.recoprinting",
+    "productName": "RecoPrinting",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.js",
+      "dist/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "public/icon.ico"
+    },
+    "portable": {
+      "artifactName": "RecoPrinting-Portable.exe"
+    }
+  }
+}

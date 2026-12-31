@@ -1,0 +1,147 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Courier New", Courier, monospace;
+  margin: 0;
+  background-color: #0d1117;
+  color: gold;
+}
+
+header {
+  border-bottom: 1px solid gold;
+}
+
+header h4 {
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  font-size: 35px;
+}
+
+header h6 {
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  font-size: 15px;
+  border-right: 1.5px solid;
+  overflow: hidden;
+  animation: typing 2s steps(50), cursor 0.5s step-end infinite alternate;
+}
+
+.container {
+  margin-top: 10px;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-bottom: 15px;
+}
+
+.getinfo {
+  padding-bottom: 10px;
+  border-bottom: 1px solid gold;
+}
+
+.getinfo label {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.getinfo input {
+  font-size: 15px;
+  border: 1px solid gold;
+  border-radius: 6px;
+  color: gold;
+  margin: 2px 0;
+  outline: gold;
+  background-color: transparent;
+  max-width: 100%;
+}
+
+#btn {
+  font-size: 0.9rem;
+  margin: 5px 0;
+  border: 1px solid gold;
+  border-radius: 2px;
+  background-color: transparent;
+  color: gold;
+  padding: 4px 4px;
+  cursor: pointer;
+}
+
+#btn:hover {
+  text-decoration: underline;
+  color: gold;
+}
+
+#btn:disabled {
+  cursor: default;
+  text-decoration: none;
+}
+
+.result h2 {
+  margin-top: 10px;
+  padding: 0;
+  font-size: 25px;
+}
+
+.result p {
+  font-weight: bold;
+  margin: 0;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+
+.result p:last-child {
+  border-bottom: 1px dotted gold;
+}
+
+.WHODNS {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 1vw, 16px);
+  width: 100%;
+  margin-top: 15px;
+  padding: 0 clamp(8px, 1vw, 16px);
+}
+
+.WHODNS .DNS,
+.WHODNS .whois {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 400px;
+  border: 1px solid gold;
+  text-align: center;
+  font-weight: bold;
+  overflow: hidden;
+}
+
+.WHODNS pre {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 1em 0;
+  padding: 0 14px 14px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  text-align: left;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Phones and tablets in portrait: stack the DNS / WHOIS panels */
+@media (max-width: 900px) {
+  .WHODNS {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 0 12px;
+  }
+
+  /* Keep iOS Safari from zooming in when the input is focused */
+  .getinfo input {
+    font-size: 16px;
+  }
+}
